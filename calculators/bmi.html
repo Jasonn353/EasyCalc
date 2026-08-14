@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator – Body Mass Index Chart & Categories | EasyCalc Hub</title>
+  <meta name="description" content="Free BMI calculator using the standard WHO formula. Enter height and weight to get your Body Mass Index, category and interpretation. Includes formula, limitations and important health disclaimer.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html">Math</a>
+        <a href="loan.html">Finance</a>
+        <a href="bmi.html" class="active">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Health › BMI Calculator</div>
+
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>BMI Calculator</h2>
+        <div class="form-group">
+          <label for="unit">Unit system</label>
+          <select id="unit" onchange="toggleUnits()">
+            <option value="metric">Metric (kg, cm)</option>
+            <option value="imperial">Imperial (lb, ft/in)</option>
+          </select>
+        </div>
+        <div id="metric-fields">
+          <div class="form-group">
+            <label for="weightKg">Weight (kg)</label>
+            <input type="number" id="weightKg" step="0.1" min="1" placeholder="e.g. 70">
+          </div>
+          <div class="form-group">
+            <label for="heightCm">Height (cm)</label>
+            <input type="number" id="heightCm" step="0.1" min="50" placeholder="e.g. 175">
+          </div>
+        </div>
+        <div id="imperial-fields" style="display:none;">
+          <div class="form-group">
+            <label for="weightLb">Weight (lb)</label>
+            <input type="number" id="weightLb" step="0.1" min="1" placeholder="e.g. 154">
+          </div>
+          <div class="form-group">
+            <label for="heightFt">Height (feet)</label>
+            <input type="number" id="heightFt" step="1" min="1" placeholder="e.g. 5">
+          </div>
+          <div class="form-group">
+            <label for="heightIn">Height (inches)</label>
+            <input type="number" id="heightIn" step="0.1" min="0" max="11.9" placeholder="e.g. 9">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calcBMI()">Calculate BMI</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="resetBMI()">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Your BMI</div>
+          <div class="result-value" id="bmiValue">—</div>
+          <div class="result-details" id="bmiCategory"></div>
+        </div>
+      </div>
+
+      <div class="calc-content">
+        <h1>BMI Calculator (Body Mass Index)</h1>
+        <p class="intro">Body Mass Index (BMI) is a simple screening number calculated from your weight and height. It is widely used by health organizations as a rough indicator of weight category for adults.</p>
+
+        <div class="disclaimer">
+          <strong>Important health disclaimer:</strong> This calculator is for general educational purposes only. BMI is a screening tool, not a diagnosis. It does not measure body fat, muscle mass, bone density or overall health. It may be less accurate for athletes, older adults, pregnant people and certain ethnic groups. Always consult a qualified healthcare professional for personal medical advice. Do not use this tool to make treatment decisions.
+        </div>
+
+        <h2>How BMI Is Calculated</h2>
+        <p><strong>Metric formula:</strong></p>
+        <p>BMI = weight (kg) ÷ [height (m)]²</p>
+        <p><strong>Imperial formula:</strong></p>
+        <p>BMI = [weight (lb) ÷ height (in)²] × 703</p>
+        <p>Our calculator converts units automatically and applies the standard formulas used by the World Health Organization (WHO) and many national health agencies.</p>
+
+        <h2>Adult BMI Categories (WHO)</h2>
+        <table>
+          <thead>
+            <tr><th>BMI Range</th><th>Category</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Below 18.5</td><td>Underweight</td></tr>
+            <tr><td>18.5 – 24.9</td><td>Normal weight</td></tr>
+            <tr><td>25.0 – 29.9</td><td>Overweight</td></tr>
+            <tr><td>30.0 – 34.9</td><td>Obesity class I</td></tr>
+            <tr><td>35.0 – 39.9</td><td>Obesity class II</td></tr>
+            <tr><td>40.0 and above</td><td>Obesity class III</td></tr>
+          </tbody>
+        </table>
+        <p>These cut-offs are for adults aged 20 and over. Different charts exist for children and teens.</p>
+
+        <h2>Limitations of BMI</h2>
+        <ul>
+          <li>Does not distinguish muscle from fat. A muscular person may have a high BMI yet low body fat.</li>
+          <li>Does not account for fat distribution (waist circumference is often more informative for risk).</li>
+          <li>Age, sex and ethnicity influence the relationship between BMI and health risk.</li>
+          <li>Not appropriate for pregnant women or people under 18 without specialized charts.</li>
+        </ul>
+
+        <h2>Worked Example</h2>
+        <p>Person: 70 kg, 175 cm</p>
+        <p>Height in meters = 1.75</p>
+        <p>BMI = 70 ÷ (1.75 × 1.75) = 70 ÷ 3.0625 ≈ <strong>22.86</strong> → Normal weight range.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>Is a “normal” BMI the same as healthy?</summary>
+          <p>Not necessarily. BMI is only one indicator. Blood pressure, cholesterol, blood sugar, fitness level and family history also matter. Speak with a doctor for a full picture.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do some athletes have high BMI?</summary>
+          <p>Muscle weighs more than fat. Athletes with high muscle mass can fall into the “overweight” category even with low body-fat percentage.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I aim for a specific BMI number?</summary>
+          <p>Individual goals should be set with a healthcare professional. Focusing only on a number can be unhelpful or even harmful.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data private?</summary>
+          <p>Yes. Height and weight stay in your browser. We never receive or store them.</p>
+        </details>
+
+        <h2>Sources & Further Reading</h2>
+        <p>World Health Organization – Body mass index (BMI) classification. National health institutes in many countries publish similar adult charts. Always prefer guidance from licensed clinicians for personal decisions.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4><p style="font-size:0.9rem;color:#94a3b8;">Educational calculators only.</p></div>
+      <div><h4>Tools</h4><a href="percentage.html">Percentage</a><a href="bmi.html">BMI</a><a href="loan.html">Loan</a><a href="age.html">Age</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/terms.html">Terms</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub. Not medical advice.</p></div>
+  </footer>
+
+  <script>
+    function toggleUnits() {
+      const metric = document.getElementById('unit').value === 'metric';
+      document.getElementById('metric-fields').style.display = metric ? 'block' : 'none';
+      document.getElementById('imperial-fields').style.display = metric ? 'none' : 'block';
+    }
+
+    function calcBMI() {
+      const isMetric = document.getElementById('unit').value === 'metric';
+      let bmi;
+      if (isMetric) {
+        const kg = parseFloat(document.getElementById('weightKg').value);
+        const cm = parseFloat(document.getElementById('heightCm').value);
+        if (!kg || !cm || kg <= 0 || cm <= 0) { alert('Enter valid positive weight and height.'); return; }
+        const m = cm / 100;
+        bmi = kg / (m * m);
+      } else {
+        const lb = parseFloat(document.getElementById('weightLb').value);
+        const ft = parseFloat(document.getElementById('heightFt').value) || 0;
+        const inch = parseFloat(document.getElementById('heightIn').value) || 0;
+        const totalIn = ft * 12 + inch;
+        if (!lb || totalIn <= 0) { alert('Enter valid weight and height.'); return; }
+        bmi = (lb / (totalIn * totalIn)) * 703;
+      }
+
+      let category, color;
+      if (bmi < 18.5) { category = 'Underweight'; }
+      else if (bmi < 25) { category = 'Normal weight'; }
+      else if (bmi < 30) { category = 'Overweight'; }
+      else if (bmi < 35) { category = 'Obesity class I'; }
+      else if (bmi < 40) { category = 'Obesity class II'; }
+      else { category = 'Obesity class III'; }
+
+      document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+      document.getElementById('bmiCategory').textContent = 'Category: ' + category + ' (WHO adult classification)';
+      document.getElementById('result').classList.add('show');
+    }
+
+    function resetBMI() {
+      ['weightKg','heightCm','weightLb','heightFt','heightIn'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('result').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

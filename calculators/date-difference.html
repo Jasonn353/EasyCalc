@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Difference Calculator – Days Between Two Dates | EasyCalc Hub</title>
+  <meta name="description" content="Free date difference calculator. Find the number of days, weeks, months and years between any two dates.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html">Math</a>
+        <a href="loan.html">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Date & Age › Date Difference</div>
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Date Difference</h2>
+        <div class="form-group">
+          <label for="d1">Start date</label>
+          <input type="date" id="d1">
+        </div>
+        <div class="form-group">
+          <label for="d2">End date</label>
+          <input type="date" id="d2">
+        </div>
+        <button class="btn btn-primary" onclick="calcDiff()">Calculate</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="document.getElementById('result').classList.remove('show')">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Difference</div>
+          <div class="result-value" id="diffValue">—</div>
+          <div class="result-details" id="diffDetails"></div>
+        </div>
+      </div>
+      <div class="calc-content">
+        <h1>Date Difference Calculator</h1>
+        <p class="intro">Calculate the exact number of days between two calendar dates, plus approximate weeks and years.</p>
+        <h2>How It Works</h2>
+        <p>The tool subtracts the two dates using the JavaScript Date object, which accounts for varying month lengths and leap years.</p>
+        <h2>Uses</h2>
+        <ul>
+          <li>Project timelines and deadlines</li>
+          <li>Age in days</li>
+          <li>Travel planning</li>
+          <li>Interest or rental period calculations</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4></div>
+      <div><h4>Tools</h4><a href="date-difference.html">Date Difference</a><a href="age.html">Age</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub</p></div>
+  </footer>
+  <script>
+    function calcDiff() {
+      const s = document.getElementById('d1').value;
+      const e = document.getElementById('d2').value;
+      if (!s || !e) { alert('Select both dates.'); return; }
+      const d1 = new Date(s + 'T00:00:00');
+      const d2 = new Date(e + 'T00:00:00');
+      const ms = Math.abs(d2 - d1);
+      const days = Math.round(ms / (1000*60*60*24));
+      const weeks = (days / 7).toFixed(1);
+      const years = (days / 365.25).toFixed(2);
+      document.getElementById('diffValue').textContent = days + ' days';
+      document.getElementById('diffDetails').textContent = `≈ ${weeks} weeks · ≈ ${years} years`;
+      document.getElementById('result').classList.add('show');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator – Find % of a Number, Percentage Change & Increase | EasyCalc Hub</title>
+  <meta name="description" content="Free percentage calculator. Quickly find what is X percent of Y, calculate percentage increase or decrease, and percentage difference. Includes formulas, worked examples and FAQs.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html" class="active">Math</a>
+        <a href="loan.html">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="../index.html#math">Math</a> › Percentage Calculator</div>
+
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Percentage Calculator</h2>
+        
+        <div class="form-group">
+          <label for="mode">What do you want to calculate?</label>
+          <select id="mode" onchange="updateLabels()">
+            <option value="of">What is X% of Y?</option>
+            <option value="is">X is what % of Y?</option>
+            <option value="change">Percentage change from X to Y</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label id="label1" for="val1">Percentage (X)</label>
+          <input type="number" id="val1" step="any" placeholder="e.g. 15">
+        </div>
+        <div class="form-group">
+          <label id="label2" for="val2">Number (Y)</label>
+          <input type="number" id="val2" step="any" placeholder="e.g. 200">
+        </div>
+
+        <button class="btn btn-primary" onclick="calculate()">Calculate</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="resetForm()">Reset</button>
+
+        <div class="result-box" id="result">
+          <div class="result-label">Result</div>
+          <div class="result-value" id="resultValue">—</div>
+          <div class="result-details" id="resultDetails"></div>
+        </div>
+      </div>
+
+      <div class="calc-content">
+        <h1>Percentage Calculator</h1>
+        <p class="intro">A percentage expresses a number as a fraction of 100. This free tool helps you find a percentage of a value, reverse a percentage, or measure how much something has increased or decreased.</p>
+
+        <h2>How to Use This Calculator</h2>
+        <ol>
+          <li>Choose the type of calculation from the dropdown.</li>
+          <li>Enter the two numbers required by the selected mode.</li>
+          <li>Click <strong>Calculate</strong>. The result appears instantly below the button.</li>
+        </ol>
+        <p>All math runs in your browser. Nothing is uploaded or stored.</p>
+
+        <h2>Formulas Used</h2>
+        <h3>1. What is X% of Y?</h3>
+        <p>Result = (X ÷ 100) × Y</p>
+        <p><em>Example:</em> 15% of 200 = (15 ÷ 100) × 200 = 30</p>
+
+        <h3>2. X is what percent of Y?</h3>
+        <p>Result = (X ÷ Y) × 100</p>
+        <p><em>Example:</em> 30 is what % of 200? → (30 ÷ 200) × 100 = 15%</p>
+
+        <h3>3. Percentage change from X to Y</h3>
+        <p>Result = ((Y − X) ÷ X) × 100</p>
+        <p>A positive result means an increase; a negative result means a decrease.</p>
+        <p><em>Example:</em> From 80 to 100 → ((100 − 80) ÷ 80) × 100 = 25% increase</p>
+
+        <h2>Common Real-World Uses</h2>
+        <ul>
+          <li><strong>Discounts & sales:</strong> “20% off $89” → $17.80 savings.</li>
+          <li><strong>Tips & tax:</strong> Adding 15% tip or 8% sales tax.</li>
+          <li><strong>Grades & scores:</strong> Score of 42 out of 50 = 84%.</li>
+          <li><strong>Growth metrics:</strong> Revenue rose from $50k to $65k = 30% growth.</li>
+          <li><strong>Statistics:</strong> Expressing proportions in reports and surveys.</li>
+        </ul>
+
+        <h2>Worked Examples</h2>
+        <table>
+          <thead>
+            <tr><th>Question</th><th>Calculation</th><th>Answer</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>25% of 480</td><td>0.25 × 480</td><td>120</td></tr>
+            <tr><td>45 is what % of 180?</td><td>(45/180)×100</td><td>25%</td></tr>
+            <tr><td>Change from 120 to 150</td><td>((150-120)/120)×100</td><td>25% increase</td></tr>
+            <tr><td>Change from 200 to 150</td><td>((150-200)/200)×100</td><td>−25% (decrease)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="disclaimer">
+          <strong>Note:</strong> This calculator uses standard arithmetic. Results are rounded for display but the underlying math is precise. Always double-check critical financial or academic calculations.
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>How do I calculate a percentage increase?</summary>
+          <p>Use the “Percentage change” mode. Enter the original value as the first number and the new value as the second. A positive result is an increase.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between percentage points and percent?</summary>
+          <p>If a rate moves from 10% to 15%, that is a rise of 5 percentage points, but a 50% relative increase ((15−10)/10 × 100).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use decimals?</summary>
+          <p>Yes. Enter values such as 12.5 or 0.75 — the calculator accepts any real number.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data private?</summary>
+          <p>Yes. Calculations happen only in your browser. We do not receive, store or transmit the numbers you type.</p>
+        </details>
+
+        <h2>Related Tools</h2>
+        <p>
+          <a href="discount.html">Discount Calculator</a> ·
+          <a href="tip.html">Tip Calculator</a> ·
+          <a href="average.html">Average Calculator</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>EasyCalc Hub</h4>
+        <p style="font-size:0.9rem;color:#94a3b8;">Free calculators with explanations.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <a href="percentage.html">Percentage</a>
+        <a href="bmi.html">BMI</a>
+        <a href="loan.html">Loan EMI</a>
+        <a href="age.html">Age</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="../pages/privacy.html">Privacy Policy</a>
+        <a href="../pages/terms.html">Terms</a>
+        <a href="../pages/disclaimer.html">Disclaimer</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub. Informational use only.</p></div>
+  </footer>
+
+  <script>
+    function updateLabels() {
+      const mode = document.getElementById('mode').value;
+      const l1 = document.getElementById('label1');
+      const l2 = document.getElementById('label2');
+      if (mode === 'of') {
+        l1.textContent = 'Percentage (X)';
+        l2.textContent = 'Number (Y)';
+      } else if (mode === 'is') {
+        l1.textContent = 'Number (X)';
+        l2.textContent = 'Total (Y)';
+      } else {
+        l1.textContent = 'Original value (X)';
+        l2.textContent = 'New value (Y)';
+      }
+    }
+
+    function calculate() {
+      const mode = document.getElementById('mode').value;
+      const v1 = parseFloat(document.getElementById('val1').value);
+      const v2 = parseFloat(document.getElementById('val2').value);
+      const box = document.getElementById('result');
+      const valEl = document.getElementById('resultValue');
+      const detEl = document.getElementById('resultDetails');
+
+      if (isNaN(v1) || isNaN(v2)) {
+        alert('Please enter valid numbers.');
+        return;
+      }
+
+      let result, details;
+      if (mode === 'of') {
+        result = (v1 / 100) * v2;
+        details = `${v1}% of ${v2} = ${result}`;
+        valEl.textContent = Number(result.toFixed(6)).toString();
+      } else if (mode === 'is') {
+        if (v2 === 0) { alert('Cannot divide by zero.'); return; }
+        result = (v1 / v2) * 100;
+        details = `${v1} is ${result.toFixed(4)}% of ${v2}`;
+        valEl.textContent = result.toFixed(2) + '%';
+      } else {
+        if (v1 === 0) { alert('Original value cannot be zero.'); return; }
+        result = ((v2 - v1) / v1) * 100;
+        const dir = result >= 0 ? 'increase' : 'decrease';
+        details = `Change from ${v1} to ${v2}: ${Math.abs(result).toFixed(2)}% ${dir}`;
+        valEl.textContent = (result >= 0 ? '+' : '') + result.toFixed(2) + '%';
+      }
+      detEl.textContent = details;
+      box.classList.add('show');
+    }
+
+    function resetForm() {
+      document.getElementById('val1').value = '';
+      document.getElementById('val2').value = '';
+      document.getElementById('result').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

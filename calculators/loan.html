@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan EMI Calculator – Monthly Payment, Interest & Amortization | EasyCalc Hub</title>
+  <meta name="description" content="Free loan EMI calculator. Estimate monthly payments, total interest and total amount payable for home, car or personal loans. Transparent formula and worked examples.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html">Math</a>
+        <a href="loan.html" class="active">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Finance › Loan EMI Calculator</div>
+
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Loan EMI Calculator</h2>
+        <div class="form-group">
+          <label for="principal">Loan amount</label>
+          <input type="number" id="principal" min="1" step="100" placeholder="e.g. 250000">
+        </div>
+        <div class="form-group">
+          <label for="rate">Annual interest rate (%)</label>
+          <input type="number" id="rate" min="0" step="0.01" placeholder="e.g. 6.5">
+        </div>
+        <div class="form-group">
+          <label for="years">Loan term (years)</label>
+          <input type="number" id="years" min="1" max="40" step="1" placeholder="e.g. 20">
+        </div>
+        <button class="btn btn-primary" onclick="calcEMI()">Calculate EMI</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="resetLoan()">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Monthly EMI</div>
+          <div class="result-value" id="emiValue">—</div>
+          <div class="result-details" id="emiDetails"></div>
+        </div>
+      </div>
+
+      <div class="calc-content">
+        <h1>Loan EMI Calculator</h1>
+        <p class="intro">EMI (Equated Monthly Installment) is the fixed amount you pay each month toward a loan. This calculator estimates your monthly payment, total interest and total amount payable based on principal, annual interest rate and term.</p>
+
+        <div class="disclaimer">
+          <strong>Financial disclaimer:</strong> Results are estimates only. Actual loan offers depend on credit score, fees, compounding frequency, taxes and lender policies. This tool does not constitute financial, tax or investment advice. Consult a licensed advisor or your lender before making decisions.
+        </div>
+
+        <h2>EMI Formula</h2>
+        <p>The standard reducing-balance formula used by most banks is:</p>
+        <p><strong>EMI = P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1]</strong></p>
+        <ul>
+          <li><strong>P</strong> = principal (loan amount)</li>
+          <li><strong>r</strong> = monthly interest rate (annual rate ÷ 12 ÷ 100)</li>
+          <li><strong>n</strong> = total number of monthly payments (years × 12)</li>
+        </ul>
+
+        <h2>Worked Example</h2>
+        <p>Loan: $200,000 · Rate: 6% per year · Term: 15 years</p>
+        <p>Monthly rate r = 0.06 / 12 = 0.005</p>
+        <p>n = 15 × 12 = 180</p>
+        <p>EMI ≈ $1,687.71</p>
+        <p>Total payable ≈ $303,788 · Total interest ≈ $103,788</p>
+
+        <h2>What Affects Your EMI?</h2>
+        <ul>
+          <li><strong>Principal</strong> — higher loan amount raises EMI proportionally.</li>
+          <li><strong>Interest rate</strong> — even 0.5% difference compounds significantly over long terms.</li>
+          <li><strong>Tenure</strong> — longer terms lower monthly EMI but increase total interest paid.</li>
+          <li><strong>Fees & insurance</strong> — many lenders add processing fees or compulsory insurance that this simple calculator does not include.</li>
+        </ul>
+
+        <h2>Tips for Borrowers</h2>
+        <ul>
+          <li>Compare offers using the same principal, rate type (fixed vs variable) and term.</li>
+          <li>Check whether the quoted rate is nominal or effective (APR/EIR).</li>
+          <li>Prepayment options and penalties vary widely — read the fine print.</li>
+          <li>A slightly lower rate or shorter term can save tens of thousands in interest.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <details class="faq-item">
+          <summary>Is this the same formula banks use?</summary>
+          <p>Most retail lenders use the standard EMI formula shown above for fixed-rate reducing-balance loans. Some products (interest-only, balloon, daily compounding) use different schedules.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator include taxes or insurance?</summary>
+          <p>No. It only covers principal and interest. Property taxes, mortgage insurance or other fees are extra.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I calculate for months instead of years?</summary>
+          <p>Enter the term in years (including decimals if needed, e.g. 2.5 for 30 months). The tool converts to monthly periods internally.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data private?</summary>
+          <p>Yes. All numbers stay in your browser. Nothing is sent to our servers.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4><p style="font-size:0.9rem;color:#94a3b8;">Estimates only.</p></div>
+      <div><h4>Tools</h4><a href="percentage.html">Percentage</a><a href="loan.html">Loan EMI</a><a href="tip.html">Tip</a><a href="discount.html">Discount</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/terms.html">Terms</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub. Not financial advice.</p></div>
+  </footer>
+
+  <script>
+    function calcEMI() {
+      const P = parseFloat(document.getElementById('principal').value);
+      const annual = parseFloat(document.getElementById('rate').value);
+      const years = parseFloat(document.getElementById('years').value);
+      if (!P || P <= 0 || isNaN(annual) || annual < 0 || !years || years <= 0) {
+        alert('Please enter valid positive values.');
+        return;
+      }
+      const r = annual / 12 / 100;
+      const n = years * 12;
+      let emi;
+      if (r === 0) {
+        emi = P / n;
+      } else {
+        emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      }
+      const total = emi * n;
+      const interest = total - P;
+      document.getElementById('emiValue').textContent = emi.toLocaleString(undefined, {style:'currency', currency:'USD', maximumFractionDigits:2});
+      document.getElementById('emiDetails').innerHTML =
+        `Total payable: <strong>${total.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0})}</strong><br>` +
+        `Total interest: <strong>${interest.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0})}</strong><br>` +
+        `Number of payments: ${n}`;
+      document.getElementById('result').classList.add('show');
+    }
+    function resetLoan() {
+      ['principal','rate','years'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('result').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

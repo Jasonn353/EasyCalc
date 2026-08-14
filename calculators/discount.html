@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator – Sale Price & Savings | EasyCalc Hub</title>
+  <meta name="description" content="Free discount calculator. Find the final price after a percentage discount and how much you save. Simple formula and examples.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html">Math</a>
+        <a href="loan.html" class="active">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Finance › Discount Calculator</div>
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Discount Calculator</h2>
+        <div class="form-group">
+          <label for="original">Original price</label>
+          <input type="number" id="original" min="0" step="0.01" placeholder="e.g. 99.99">
+        </div>
+        <div class="form-group">
+          <label for="discount">Discount (%)</label>
+          <input type="number" id="discount" min="0" max="100" step="0.1" placeholder="e.g. 25">
+        </div>
+        <button class="btn btn-primary" onclick="calcDiscount()">Calculate</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="resetDisc()">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Final price</div>
+          <div class="result-value" id="finalValue">—</div>
+          <div class="result-details" id="discDetails"></div>
+        </div>
+      </div>
+      <div class="calc-content">
+        <h1>Discount Calculator</h1>
+        <p class="intro">Instantly see the sale price and the amount you save when an item is discounted by a percentage.</p>
+        <h2>Formula</h2>
+        <p>Savings = Original × (Discount % ÷ 100)<br>Final price = Original − Savings</p>
+        <h2>Example</h2>
+        <p>$80 item with 30% off → Savings = $24 → Final price = $56</p>
+        <h2>FAQs</h2>
+        <details class="faq-item"><summary>What about additional taxes or coupons?</summary><p>This tool only applies a single percentage discount. Add tax or extra coupons manually afterward.</p></details>
+        <details class="faq-item"><summary>Private?</summary><p>Yes — all calculation is local.</p></details>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4></div>
+      <div><h4>Tools</h4><a href="discount.html">Discount</a><a href="tip.html">Tip</a><a href="percentage.html">Percentage</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub</p></div>
+  </footer>
+  <script>
+    function calcDiscount() {
+      const orig = parseFloat(document.getElementById('original').value);
+      const disc = parseFloat(document.getElementById('discount').value);
+      if (isNaN(orig) || orig < 0 || isNaN(disc) || disc < 0) { alert('Enter valid numbers.'); return; }
+      const save = orig * (disc / 100);
+      const final = orig - save;
+      document.getElementById('finalValue').textContent = final.toLocaleString(undefined,{style:'currency',currency:'USD'});
+      document.getElementById('discDetails').textContent = `You save: ${save.toLocaleString(undefined,{style:'currency',currency:'USD'})}`;
+      document.getElementById('result').classList.add('show');
+    }
+    function resetDisc() {
+      document.getElementById('original').value = '';
+      document.getElementById('discount').value = '';
+      document.getElementById('result').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

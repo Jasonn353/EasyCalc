@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator – Split Bill & Calculate Tip | EasyCalc Hub</title>
+  <meta name="description" content="Free tip calculator. Calculate tip amount, total bill and per-person share. Custom tip percentage and number of people. Instant results.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html">Math</a>
+        <a href="loan.html" class="active">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Finance › Tip Calculator</div>
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Tip Calculator</h2>
+        <div class="form-group">
+          <label for="bill">Bill amount</label>
+          <input type="number" id="bill" min="0" step="0.01" placeholder="e.g. 86.50">
+        </div>
+        <div class="form-group">
+          <label for="tipPct">Tip percentage (%)</label>
+          <input type="number" id="tipPct" min="0" step="0.5" value="15" placeholder="15">
+        </div>
+        <div class="form-group">
+          <label for="people">Split between (people)</label>
+          <input type="number" id="people" min="1" step="1" value="1" placeholder="1">
+        </div>
+        <button class="btn btn-primary" onclick="calcTip()">Calculate</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="resetTip()">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Tip amount</div>
+          <div class="result-value" id="tipValue">—</div>
+          <div class="result-details" id="tipDetails"></div>
+        </div>
+      </div>
+      <div class="calc-content">
+        <h1>Tip Calculator</h1>
+        <p class="intro">Quickly work out how much to tip and how to split a bill fairly among friends or colleagues.</p>
+        <h2>How It Works</h2>
+        <p>Tip = Bill × (Tip % ÷ 100)<br>Total = Bill + Tip<br>Per person = Total ÷ Number of people</p>
+        <h2>Common Tip Guidelines (US)</h2>
+        <ul>
+          <li>15% – standard service</li>
+          <li>18–20% – good service</li>
+          <li>20%+ – excellent service</li>
+          <li>Check local customs when traveling; tipping norms differ worldwide.</li>
+        </ul>
+        <div class="disclaimer"><strong>Note:</strong> Tipping is discretionary and cultural. This tool only performs the arithmetic.</div>
+        <h2>FAQs</h2>
+        <details class="faq-item"><summary>Should tip be calculated before or after tax?</summary><p>Customs vary. Many people tip on the pre-tax amount; others on the total. Use whichever matches your preference or local practice.</p></details>
+        <details class="faq-item"><summary>Is data private?</summary><p>Yes. Everything stays in your browser.</p></details>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4></div>
+      <div><h4>Tools</h4><a href="tip.html">Tip</a><a href="discount.html">Discount</a><a href="loan.html">Loan</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub</p></div>
+  </footer>
+  <script>
+    function calcTip() {
+      const bill = parseFloat(document.getElementById('bill').value);
+      const pct = parseFloat(document.getElementById('tipPct').value);
+      const people = parseInt(document.getElementById('people').value) || 1;
+      if (isNaN(bill) || bill < 0 || isNaN(pct) || pct < 0 || people < 1) {
+        alert('Enter valid values.'); return;
+      }
+      const tip = bill * (pct / 100);
+      const total = bill + tip;
+      const per = total / people;
+      document.getElementById('tipValue').textContent = tip.toLocaleString(undefined,{style:'currency',currency:'USD'});
+      document.getElementById('tipDetails').innerHTML =
+        `Total with tip: <strong>${total.toLocaleString(undefined,{style:'currency',currency:'USD'})}</strong><br>` +
+        (people > 1 ? `Each person pays: <strong>${per.toLocaleString(undefined,{style:'currency',currency:'USD'})}</strong>` : '');
+      document.getElementById('result').classList.add('show');
+    }
+    function resetTip() {
+      document.getElementById('bill').value = '';
+      document.getElementById('tipPct').value = '15';
+      document.getElementById('people').value = '1';
+      document.getElementById('result').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

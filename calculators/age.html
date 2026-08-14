@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator – Exact Age in Years, Months & Days | EasyCalc Hub</title>
+  <meta name="description" content="Free age calculator. Find exact age from date of birth in years, months and days. Also shows next birthday countdown. Clear explanation of how age is calculated.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html">Math</a>
+        <a href="loan.html">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Date & Age › Age Calculator</div>
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Age Calculator</h2>
+        <div class="form-group">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob">
+        </div>
+        <div class="form-group">
+          <label for="onDate">Age on this date (optional)</label>
+          <input type="date" id="onDate">
+          <small style="color:var(--text-muted);font-size:0.8rem;">Leave blank for today’s age</small>
+        </div>
+        <button class="btn btn-primary" onclick="calcAge()">Calculate Age</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="resetAge()">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Exact Age</div>
+          <div class="result-value" id="ageValue">—</div>
+          <div class="result-details" id="ageDetails"></div>
+        </div>
+      </div>
+      <div class="calc-content">
+        <h1>Age Calculator</h1>
+        <p class="intro">Find out exactly how old someone is in years, months and days. Useful for birthdays, forms, eligibility checks and curiosity.</p>
+        <h2>How Age Is Calculated</h2>
+        <p>We subtract the birth date from the target date (today by default), carefully handling month lengths and leap years so the result is calendar-accurate rather than a simple day count divided by 365.</p>
+        <h2>Worked Example</h2>
+        <p>Born: 15 March 1995 · Today: 12 August 2026</p>
+        <p>Age = 31 years, 4 months and 28 days.</p>
+        <h2>Common Uses</h2>
+        <ul>
+          <li>Confirming age for sports, school or contest eligibility</li>
+          <li>Calculating retirement or pension start dates</li>
+          <li>Finding days until the next birthday</li>
+          <li>Genealogy and family-history records</li>
+        </ul>
+        <div class="disclaimer"><strong>Note:</strong> Age calculations follow the common civil calendar. Legal age definitions can vary by jurisdiction (e.g., “turning 18” at the beginning of the birthday).</div>
+        <h2>FAQs</h2>
+        <details class="faq-item"><summary>Does it account for leap years?</summary><p>Yes. The calculation uses actual calendar months and days, so 29 February is handled correctly.</p></details>
+        <details class="faq-item"><summary>Can I calculate age on a future or past date?</summary><p>Yes. Enter any date in the second field.</p></details>
+        <details class="faq-item"><summary>Is data private?</summary><p>Yes. Dates never leave your browser.</p></details>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4></div>
+      <div><h4>Tools</h4><a href="age.html">Age</a><a href="date-difference.html">Date Difference</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub</p></div>
+  </footer>
+  <script>
+    function calcAge() {
+      const dobStr = document.getElementById('dob').value;
+      if (!dobStr) { alert('Please enter a date of birth.'); return; }
+      const dob = new Date(dobStr + 'T00:00:00');
+      let on = document.getElementById('onDate').value;
+      const today = on ? new Date(on + 'T00:00:00') : new Date();
+      today.setHours(0,0,0,0);
+      if (dob > today) { alert('Date of birth cannot be in the future relative to the selected date.'); return; }
+
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      document.getElementById('ageValue').textContent = `${years} years, ${months} months, ${days} days`;
+      const totalDays = Math.floor((today - dob) / (1000*60*60*24));
+      document.getElementById('ageDetails').textContent = `Total days lived: approximately ${totalDays.toLocaleString()}`;
+      document.getElementById('result').classList.add('show');
+    }
+    function resetAge() {
+      document.getElementById('dob').value = '';
+      document.getElementById('onDate').value = '';
+      document.getElementById('result').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

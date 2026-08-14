@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Average Calculator – Mean of Numbers | EasyCalc Hub</title>
+  <meta name="description" content="Free average (mean) calculator. Enter a list of numbers separated by commas or spaces and get the arithmetic mean instantly.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html" class="active">Math</a>
+        <a href="loan.html">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Math › Average Calculator</div>
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Average Calculator</h2>
+        <div class="form-group">
+          <label for="numbers">Numbers (comma or space separated)</label>
+          <input type="text" id="numbers" placeholder="e.g. 10, 20, 30, 40">
+        </div>
+        <button class="btn btn-primary" onclick="calcAvg()">Calculate Average</button>
+        <button class="btn btn-secondary" style="width:100%;margin-top:0.5rem;" onclick="document.getElementById('numbers').value='';document.getElementById('result').classList.remove('show')">Reset</button>
+        <div class="result-box" id="result">
+          <div class="result-label">Average (Mean)</div>
+          <div class="result-value" id="avgValue">—</div>
+          <div class="result-details" id="avgDetails"></div>
+        </div>
+      </div>
+      <div class="calc-content">
+        <h1>Average (Arithmetic Mean) Calculator</h1>
+        <p class="intro">The arithmetic mean is the sum of a set of numbers divided by how many numbers there are. It is the most common type of average.</p>
+        <h2>Formula</h2>
+        <p>Mean = (x₁ + x₂ + … + xₙ) ÷ n</p>
+        <h2>Example</h2>
+        <p>Numbers: 4, 8, 15, 16, 23, 42<br>Sum = 108 · Count = 6 · Mean = 18</p>
+        <h2>FAQs</h2>
+        <details class="faq-item"><summary>Is this the same as median or mode?</summary><p>No. Mean is the arithmetic average. Median is the middle value; mode is the most frequent value.</p></details>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4></div>
+      <div><h4>Tools</h4><a href="average.html">Average</a><a href="percentage.html">Percentage</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub</p></div>
+  </footer>
+  <script>
+    function calcAvg() {
+      const raw = document.getElementById('numbers').value.trim();
+      if (!raw) { alert('Enter some numbers.'); return; }
+      const nums = raw.split(/[\s,;]+/).map(Number).filter(n => !isNaN(n));
+      if (nums.length === 0) { alert('No valid numbers found.'); return; }
+      const sum = nums.reduce((a,b) => a+b, 0);
+      const mean = sum / nums.length;
+      document.getElementById('avgValue').textContent = Number(mean.toPrecision(10)).toString();
+      document.getElementById('avgDetails').textContent = `Sum: ${sum} · Count: ${nums.length}`;
+      document.getElementById('result').classList.add('show');
+    }
+  </script>
+</body>
+</html>

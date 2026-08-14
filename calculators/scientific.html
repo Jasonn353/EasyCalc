@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator – Free Online | EasyCalc Hub</title>
+  <meta name="description" content="Free basic scientific calculator supporting trig functions, logarithms, powers, roots and constants. Runs entirely in your browser.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .sci-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+    .sci-grid button { padding: 0.85rem 0.5rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; cursor: pointer; font-weight: 500; }
+    .sci-grid button:hover { background: #e2e8f0; }
+    .sci-grid .op { background: #eff6ff; color: var(--primary); }
+    .sci-grid .eq { background: var(--primary); color: white; grid-column: span 2; }
+    .sci-display { width: 100%; padding: 1rem; font-size: 1.5rem; text-align: right; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem; background: #fff; min-height: 3rem; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo"><span class="logo-icon">∑</span> EasyCalc Hub</a>
+      <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="percentage.html" class="active">Math</a>
+        <a href="loan.html">Finance</a>
+        <a href="bmi.html">Health</a>
+        <a href="unit-converter.html">Converters</a>
+        <a href="../pages/about.html">About</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="breadcrumb"><a href="../index.html">Home</a> › Math › Scientific Calculator</div>
+    <div class="calc-layout">
+      <div class="calc-tool">
+        <h2>Scientific Calculator</h2>
+        <input type="text" id="display" class="sci-display" readonly value="0">
+        <div class="sci-grid">
+          <button onclick="clearAll()">C</button>
+          <button onclick="append('(')">(</button>
+          <button onclick="append(')')">)</button>
+          <button class="op" onclick="append('/')">÷</button>
+          <button onclick="append('7')">7</button>
+          <button onclick="append('8')">8</button>
+          <button onclick="append('9')">9</button>
+          <button class="op" onclick="append('*')">×</button>
+          <button onclick="append('4')">4</button>
+          <button onclick="append('5')">5</button>
+          <button onclick="append('6')">6</button>
+          <button class="op" onclick="append('-')">−</button>
+          <button onclick="append('1')">1</button>
+          <button onclick="append('2')">2</button>
+          <button onclick="append('3')">3</button>
+          <button class="op" onclick="append('+')">+</button>
+          <button onclick="append('0')">0</button>
+          <button onclick="append('.')">.</button>
+          <button class="eq" onclick="calculate()">=</button>
+          <button onclick="append('Math.sin(')">sin</button>
+          <button onclick="append('Math.cos(')">cos</button>
+          <button onclick="append('Math.tan(')">tan</button>
+          <button onclick="append('Math.sqrt(')">√</button>
+          <button onclick="append('Math.log10(')">log</button>
+          <button onclick="append('Math.log(')">ln</button>
+          <button onclick="append('Math.PI')">π</button>
+          <button onclick="append('Math.E')">e</button>
+          <button onclick="append('**')">xʸ</button>
+          <button onclick="backspace()">⌫</button>
+        </div>
+      </div>
+      <div class="calc-content">
+        <h1>Scientific Calculator</h1>
+        <p class="intro">A simple scientific calculator for trigonometry, logarithms, powers, roots and constants. All operations run locally in your browser.</p>
+        <h2>Supported Functions</h2>
+        <ul>
+          <li>Basic arithmetic: +, −, ×, ÷</li>
+          <li>Trigonometric: sin, cos, tan (radians)</li>
+          <li>Logarithms: log (base 10), ln (natural)</li>
+          <li>Square root, power (xʸ)</li>
+          <li>Constants: π, e</li>
+        </ul>
+        <div class="disclaimer"><strong>Note:</strong> Trigonometric functions use radians. Convert degrees to radians (× π/180) if needed. This is a convenience tool, not a high-precision scientific instrument.</div>
+        <h2>FAQs</h2>
+        <details class="faq-item"><summary>Why radians?</summary><p>JavaScript’s Math library uses radians. Most scientific calculators offer a degree mode; this simple version stays with the native unit.</p></details>
+        <details class="faq-item"><summary>Private?</summary><p>Yes. No expressions are sent to any server.</p></details>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h4>EasyCalc Hub</h4></div>
+      <div><h4>Tools</h4><a href="scientific.html">Scientific</a><a href="percentage.html">Percentage</a></div>
+      <div><h4>Legal</h4><a href="../pages/privacy.html">Privacy</a><a href="../pages/disclaimer.html">Disclaimer</a></div>
+      <div><h4>Site</h4><a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 EasyCalc Hub</p></div>
+  </footer>
+  <script>
+    let expr = '';
+    function update() {
+      document.getElementById('display').value = expr || '0';
+    }
+    function append(v) {
+      if (expr === '0' && v !== '.') expr = '';
+      expr += v;
+      update();
+    }
+    function clearAll() { expr = ''; update(); }
+    function backspace() { expr = expr.slice(0, -1); update(); }
+    function calculate() {
+      try {
+        // Basic safety: only allow math-related characters
+        if (!/^[0-9+\-*/().MathsincoagtqlprE\s**]+$/.test(expr.replace(/Math\./g,''))) {
+          throw new Error('Invalid');
+        }
+        const result = Function('"use strict"; return (' + expr + ')')();
+        expr = String(Number(result.toPrecision(12)));
+        update();
+      } catch (e) {
+        expr = 'Error';
+        update();
+        setTimeout(() => { expr = ''; update(); }, 1200);
+      }
+    }
+  </script>
+</body>
+</html>
